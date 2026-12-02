@@ -5787,6 +5787,128 @@ FASTYAMLImporterTest >> testGeneratedEscapedCharacters [
 ]
 
 { #category : 'tests' }
+FASTYAMLImporterTest >> testGeneratedExGenByAIReservedDirective [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIReservedDirective 	"
+
+	self parse: '%FOO bar baz
+---
+key: value
+'.
+
+	self assert: (fast allWithType: FASTYAMLBlockMapping) size equals: 1.
+	self assert: (fast allWithType: FASTYAMLBlockMappingPair) size equals: 1.
+	self assert: (fast allWithType: FASTYAMLBlockNode) size equals: 1.
+	self assert: (fast allWithType: FASTYAMLDirectiveName) size equals: 1.
+	self assert: (fast allWithType: FASTYAMLDirectiveParameter) size equals: 2.
+	self assert: (fast allWithType: FASTYAMLDocument) size equals: 1.
+	self assert: (fast allWithType: FASTYAMLFlowNode) size equals: 2.
+	self assert: (fast allWithType: FASTYAMLPlainScalar) size equals: 2.
+	self assert: (fast allWithType: FASTYAMLReservedDirective) size equals: 1.
+	self assert: (fast allWithType: FASTYAMLStream) size equals: 1.
+	self assert: (fast allWithType: FASTYAMLStringScalar) size equals: 2.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: '%FOO bar baz
+---
+key: value
+' withPlatformLineEndings.
+	self assert: (self topEntity isOfType: FASTYAMLDocument).
+	
+	"Testing value of multivalued relation childrenNodes"
+	self assert: self topEntity childrenNodes size equals: 2.
+	
+		stack push: (stack top childrenNodes at: 1).
+		self assert: self topEntity sourceCode equals: '%FOO bar baz'.
+		self assert: (self topEntity isOfType: FASTYAMLReservedDirective).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 3.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: '%FOO'.
+			self assert: (self topEntity isOfType: FASTYAMLDirectiveName).
+			stack pop.
+		
+			stack push: (stack top childrenNodes at: 2).
+			self assert: self topEntity sourceCode equals: 'bar'.
+			self assert: (self topEntity isOfType: FASTYAMLDirectiveParameter).
+			stack pop.
+		
+			stack push: (stack top childrenNodes at: 3).
+			self assert: self topEntity sourceCode equals: 'baz'.
+			self assert: (self topEntity isOfType: FASTYAMLDirectiveParameter).
+			stack pop.
+		stack pop.
+	
+		stack push: (stack top childrenNodes at: 2).
+		self assert: self topEntity sourceCode equals: 'key: value
+'.
+		self assert: (self topEntity isOfType: FASTYAMLBlockNode).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 1.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: 'key: value
+'.
+			self assert: (self topEntity isOfType: FASTYAMLBlockMapping).
+			
+			"Testing value of multivalued relation childrenNodes"
+			self assert: self topEntity childrenNodes size equals: 1.
+			
+				stack push: (stack top childrenNodes at: 1).
+				self assert: self topEntity sourceCode equals: 'key: value'.
+				self assert: (self topEntity isOfType: FASTYAMLBlockMappingPair).
+				
+				"Testing value of monovalue relation key"
+				self assert: self topEntity key isNotNil.
+
+					stack push: self topEntity key.
+					self assert: self topEntity sourceCode equals: 'key'.
+					self assert: (self topEntity isOfType: FASTYAMLFlowNode).
+					
+					"Testing value of multivalued relation childrenNodes"
+					self assert: self topEntity childrenNodes size equals: 1.
+					
+						stack push: (stack top childrenNodes at: 1).
+						self assert: self topEntity sourceCode equals: 'key'.
+						self assert: (self topEntity isOfType: FASTYAMLPlainScalar).
+						
+						"Testing value of monovalue relation childrenNode"
+						self assert: self topEntity childrenNode isNotNil.
+
+							stack push: self topEntity childrenNode.
+							self assert: self topEntity sourceCode equals: 'key'.
+							self assert: (self topEntity isOfType: FASTYAMLStringScalar).
+							stack pop.
+						stack pop.
+					stack pop.
+				
+				"Testing value of monovalue relation value"
+				self assert: self topEntity value isNotNil.
+
+					stack push: self topEntity value.
+					self assert: self topEntity sourceCode equals: 'value'.
+					self assert: (self topEntity isOfType: FASTYAMLFlowNode).
+					
+					"Testing value of multivalued relation childrenNodes"
+					self assert: self topEntity childrenNodes size equals: 1.
+					
+						stack push: (stack top childrenNodes at: 1).
+						self assert: self topEntity sourceCode equals: 'value'.
+						self assert: (self topEntity isOfType: FASTYAMLPlainScalar).
+						
+						"Testing value of monovalue relation childrenNode"
+						self assert: self topEntity childrenNode isNotNil.
+
+							stack push: self topEntity childrenNode.
+							self assert: self topEntity sourceCode equals: 'value'.
+							self assert: (self topEntity isOfType: FASTYAMLStringScalar)
+]
+
+{ #category : 'tests' }
 FASTYAMLImporterTest >> testGeneratedExplicitBlockMappingEntries [
 	<generated>
 	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
